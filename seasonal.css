@@ -133,7 +133,7 @@ body.eml-seasonal-active .header {
 
 /* Shared navigation fallback: the greetings page is intentionally lightweight,
    so keep the loaded navigation component styled in one place too. */
-.eml-shared-nav-page .sidebar {
+.eml-seasonal-nav {
   position: fixed;
   top: 0;
   left: -300px;
@@ -150,8 +150,8 @@ body.eml-seasonal-active .header {
   transition: left .3s ease;
 }
 
-.eml-shared-nav-page .sidebar.active { left: 0; }
-.eml-shared-nav-page .sidebar::before {
+.eml-seasonal-nav.active { left: 0; }
+.eml-seasonal-nav::before {
   content: "✦  ✦  ✦";
   display: block;
   margin: -20px -20px 18px;
@@ -164,7 +164,7 @@ body.eml-seasonal-active .header {
   text-align: center;
 }
 
-.eml-shared-nav-page .sidebar-logo {
+.eml-seasonal-nav .sidebar-logo {
   display: flex;
   align-items: center;
   margin-bottom: 24px;
@@ -172,10 +172,10 @@ body.eml-seasonal-active .header {
   border-bottom: 1px solid rgba(243, 212, 139, .34);
 }
 
-.eml-shared-nav-page .sidebar-logo img { width: auto; height: 35px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(243, 212, 139, .45)); }
-.eml-shared-nav-page .nav-links { margin: 0; padding: 0; list-style: none; }
-.eml-shared-nav-page .nav-links li { margin-bottom: 7px; }
-.eml-shared-nav-page .nav-links a {
+.eml-seasonal-nav .sidebar-logo img { width: auto; height: 35px; object-fit: contain; filter: drop-shadow(0 0 8px rgba(243, 212, 139, .45)); }
+.eml-seasonal-nav .nav-links { margin: 0; padding: 0; list-style: none; }
+.eml-seasonal-nav .nav-links li { margin-bottom: 7px; }
+.eml-seasonal-nav .nav-links a {
   position: relative;
   display: flex;
   align-items: center;
@@ -188,7 +188,7 @@ body.eml-seasonal-active .header {
   transition: color .2s ease, background .2s ease, border-color .2s ease, transform .2s ease;
 }
 
-.eml-shared-nav-page .nav-links a::after {
+.eml-seasonal-nav .nav-links a::after {
   content: "✦";
   margin-left: auto;
   color: rgba(243, 212, 139, .44);
@@ -198,8 +198,8 @@ body.eml-seasonal-active .header {
   transition: opacity .2s ease, transform .2s ease;
 }
 
-.eml-shared-nav-page .nav-links a:hover,
-.eml-shared-nav-page .nav-links a.active {
+.eml-seasonal-nav .nav-links a:hover,
+.eml-seasonal-nav .nav-links a.active {
   border-color: rgba(243, 212, 139, .38);
   color: #fff;
   background: linear-gradient(90deg, rgba(184, 59, 72, .34), rgba(46, 118, 80, .26));
@@ -207,15 +207,15 @@ body.eml-seasonal-active .header {
   transform: translateX(2px);
 }
 
-.eml-shared-nav-page .nav-links a:hover::after,
-.eml-shared-nav-page .nav-links a.active::after { opacity: 1; transform: translateX(0); }
-.eml-shared-nav-page .nav-links i { width: 21px; margin-right: 10px; color: var(--season-gold); text-align: center; }
-.eml-shared-nav-page .overlay { position: fixed; inset: 0; z-index: 999; display: none; background: rgba(40, 21, 37, .58); }
-.eml-shared-nav-page .overlay.active { display: block; }
+.eml-seasonal-nav .nav-links a:hover::after,
+.eml-seasonal-nav .nav-links a.active::after { opacity: 1; transform: translateX(0); }
+.eml-seasonal-nav .nav-links i { width: 21px; margin-right: 10px; color: var(--season-gold); text-align: center; }
+.eml-seasonal-overlay { position: fixed; inset: 0; z-index: 999; display: none; background: rgba(40, 21, 37, .58); }
+.eml-seasonal-overlay.active { display: block; }
 .eml-shared-nav-page .season-page { width: min(calc(100% - 280px), 1180px); margin-left: 280px; margin-right: 0; }
 
 @media (min-width: 1024px) {
-  .eml-shared-nav-page .sidebar { left: 0; }
+  .eml-seasonal-nav { left: 0; }
   .eml-shared-nav-page .menu-toggle { display: none; }
 }
 
