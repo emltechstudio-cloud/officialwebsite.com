@@ -1,4 +1,25 @@
 (() => {
+  const seasonalCss = document.createElement('link');
+  seasonalCss.rel = 'stylesheet';
+  seasonalCss.href = '/seasonal.css';
+  document.head.appendChild(seasonalCss);
+
+  document.body.classList.add('eml-seasonal-active');
+  if (!document.querySelector('.eml-seasonal-edge')) {
+    const edge = document.createElement('div');
+    edge.className = 'eml-seasonal-edge';
+    edge.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(edge);
+  }
+  if (!document.querySelector('.eml-seasonal-banner')) {
+    const banner = document.createElement('div');
+    banner.className = 'eml-seasonal-banner';
+    banner.innerHTML = "Season's greetings from EML Tech Studio — <a href='/season-greetings.html'>read our thank-you note</a>";
+    const header = document.querySelector('.header');
+    if (header) header.insertAdjacentElement('afterend', banner);
+    else document.body.insertBefore(banner, document.body.firstChild);
+  }
+
   const mount = document.querySelector('[data-eml-site-nav]');
   if (!mount) return;
 
