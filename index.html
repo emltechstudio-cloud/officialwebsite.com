@@ -720,12 +720,29 @@
         @keyframes ctaSpark { 0%,100% { transform:translate(0,0); } 50% { transform:translate(2px,-2px); } }
         @media(max-width:600px) { .holiday-lights { height:22px; padding:0 11px; } .holiday-lights i { width:6px; height:8px; } }
         @media(prefers-reduced-motion:reduce) { .holiday-lights i,.christmas-spotlight::before,.christmas-spotlight-cta span,.newsletter-success { animation:none!important; } }
+        .holiday-edge-lights { position:fixed; inset:0; z-index:90; pointer-events:none; border:1px solid rgba(134,35,62,.10); box-shadow:inset 0 0 34px rgba(228,189,105,.10); }
+        .holiday-edge-lights::before, .holiday-edge-lights::after { content:""; position:absolute; pointer-events:none; }
+        .holiday-edge-lights::before { top:0; left:0; right:0; height:10px; background:radial-gradient(circle at 9px 5px,#f3d48b 0 2px,rgba(243,212,139,.48) 3px,transparent 5px) 0 0/52px 10px repeat-x; filter:drop-shadow(0 0 5px rgba(243,212,139,.82)); animation:edgeLights 3.2s ease-in-out infinite alternate; }
+        .holiday-edge-lights::after { top:0; bottom:0; left:0; width:10px; background:radial-gradient(circle at 5px 9px,#b83b48 0 2px,rgba(184,59,72,.42) 3px,transparent 5px) 0 0/10px 52px repeat-y; filter:drop-shadow(0 0 5px rgba(184,59,72,.72)); animation:edgeLights 3.2s .8s ease-in-out infinite alternate; }
+        @keyframes edgeLights { from { opacity:.48; } to { opacity:1; } }
+        .season-greeting { position:relative; z-index:3; display:flex; align-items:center; justify-content:center; gap:10px; min-height:36px; padding:8px 18px; color:#fffaf2; background:linear-gradient(90deg,#6e1c34,#86233e 52%,#6e1c34); box-shadow:0 7px 20px rgba(110,28,52,.18); font-size:12px; font-weight:700; letter-spacing:.08em; text-align:center; text-transform:uppercase; }
+        .season-greeting span { color:#f3d48b; font-size:15px; animation:gentleSpark 2.8s ease-in-out infinite; }
+        .season-greeting a { color:#fff; text-decoration:underline; text-decoration-color:rgba(243,212,139,.72); text-underline-offset:3px; }
+        .card, .cta-section, .newsletter { position:relative; overflow:hidden; }
+        .card::after, .cta-section::after, .newsletter::after { content:"✦"; position:absolute; top:14px; right:20px; color:rgba(255,255,255,.72); font-size:18px; animation:gentleSpark 3.4s ease-in-out infinite; }
+        .christmas-spotlight-cta { position:relative; overflow:hidden; }
+        .christmas-spotlight-cta::after { content:""; position:absolute; top:-70%; left:-35%; width:22%; height:240%; background:rgba(255,255,255,.28); transform:rotate(22deg); animation:shineSweep 4.8s ease-in-out infinite; }
+        @keyframes gentleSpark { 0%,100% { opacity:.56; transform:scale(.92) rotate(-5deg); } 50% { opacity:1; transform:scale(1.12) rotate(5deg); } }
+        @keyframes shineSweep { 0%,55% { left:-35%; opacity:0; } 65% { opacity:1; } 88%,100% { left:125%; opacity:0; } }
+        @media(max-width:600px) { .season-greeting { font-size:10px; letter-spacing:.05em; } .season-greeting span { font-size:13px; } }
+        @media(prefers-reduced-motion:reduce) { .holiday-edge-lights::before,.holiday-edge-lights::after,.season-greeting span,.card::after,.cta-section::after,.newsletter::after,.christmas-spotlight-cta::after { animation:none!important; } }
     </style>
     <script src="/site-nav.js" defer></script>
 </head>
 <body>
     <div data-eml-site-nav></div>
-    <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="holiday-edge-lights" aria-hidden="true"></div>
+    <div class="holiday-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="header">
         <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">
             <i class="fas fa-bars" aria-hidden="true"></i>
@@ -734,6 +751,7 @@
             <img alt="EML Tech Studio" src="ETSlogo.png"/>
         </div>
     </div>
+    <div class="season-greeting"><span aria-hidden="true">✦</span> Season's greetings from EML Tech Studio — make something worth sending <a href="https://apps.emltechstudio.space/christmas/">Open Christmas Studio</a> <span aria-hidden="true">✦</span></div>
     <!-- Main Content -->
     <div class="main-content">
         <!-- Video Section -->
