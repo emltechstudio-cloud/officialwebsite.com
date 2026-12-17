@@ -11,10 +11,30 @@
     edge.setAttribute('aria-hidden', 'true');
     document.body.appendChild(edge);
   }
+  if (!document.querySelector('.eml-seasonal-confetti')) {
+    const confetti = document.createElement('div');
+    confetti.className = 'eml-seasonal-confetti';
+    confetti.setAttribute('aria-hidden', 'true');
+    const colors = ['#86233e', '#b83b48', '#2e7650', '#f3d48b', '#087f98', '#ffffff'];
+    for (let index = 0; index < 24; index += 1) {
+      const piece = document.createElement('span');
+      piece.className = 'piece';
+      piece.style.setProperty('--x', `${(index * 37) % 101}%`);
+      piece.style.setProperty('--w', `${5 + (index % 4) * 2}px`);
+      piece.style.setProperty('--h', `${7 + (index % 5) * 2}px`);
+      piece.style.setProperty('--r', `${(index * 29) % 180}deg`);
+      piece.style.setProperty('--drift', `${((index % 7) - 3) * 34}px`);
+      piece.style.setProperty('--duration', `${13 + (index % 6) * 2}s`);
+      piece.style.setProperty('--delay', `${-((index * 1.7) % 14)}s`);
+      piece.style.setProperty('--color', colors[index % colors.length]);
+      confetti.appendChild(piece);
+    }
+    document.body.appendChild(confetti);
+  }
   if (!document.querySelector('.eml-seasonal-banner')) {
     const banner = document.createElement('div');
     banner.className = 'eml-seasonal-banner';
-    banner.innerHTML = "Season's greetings from EML Tech Studio — <a href='/season-greetings.html'>read our thank-you note</a>";
+    banner.innerHTML = "<span class='eml-seasonal-mark' aria-hidden='true'>✦</span><span class='eml-seasonal-message'>Christmas &amp; New Year greetings from EML Tech Studio — <a href='/season-greetings.html'>read our thank-you note</a></span>";
     const header = document.querySelector('.header');
     if (header) header.insertAdjacentElement('afterend', banner);
     else document.body.insertBefore(banner, document.body.firstChild);
