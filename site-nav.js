@@ -42,6 +42,7 @@
 
   const mount = document.querySelector('[data-eml-site-nav]');
   if (!mount) return;
+  document.body.classList.add('eml-shared-nav-page');
 
   fetch('/site-nav.html', { headers: { Accept: 'text/html' } })
     .then((response) => {
